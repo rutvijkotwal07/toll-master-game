@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toll Master – The Smart Toll Puzzle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section id="home-screen" class="screen screen--active" aria-label="Home Screen">
+      <div class="plaza-backdrop" aria-hidden="true">
+        <div class="sky-layer">
+          <div class="cartoon-sun">
+            <div class="sun-rays"></div>
+            <div class="sun-face">
+              <span class="sun-eye left"></span>
+              <span class="sun-eye right"></span>
+              <span class="sun-smile"></span>
+            </div>
+          </div>
+          <div class="cloud cloud-1"></div>
+          <div class="cloud cloud-2"></div>
+          <div class="cloud cloud-3"></div>
+        </div>
+        <div class="hills-layer">
+          <div class="hill hill-left"></div>
+          <div class="hill hill-center"></div>
+          <div class="hill hill-right"></div>
+        </div>
+        <div class="home-road-preview">
+          <div class="grass-strip"></div>
+          <div class="asphalt-strip">
+            <div class="lane-dashes"></div>
+            <div class="preview-car preview-car-1"></div>
+            <div class="preview-car preview-car-2"></div>
+            <div class="preview-bus"></div>
+          </div>
+          <div class="grass-strip"></div>
+        </div>
+      </div>
+
+      <div class="home-card">
+        <div class="dsa-pill-row">
+          <span class="dsa-badge">Queue (FIFO)</span>
+          <span class="dsa-badge">Stack (Undo)</span>
+          <span class="dsa-badge">Array / List</span>
+          <span class="dsa-badge">Greedy Algorithm</span>
+        </div>
+
+        <div class="title-banner-wrap">
+          <h1 class="game-logo">TOLL MASTER</h1>
+          <p class="game-subtitle">The Smart Toll Puzzle</p>
+        </div>
+
+        <p class="home-story">
+          Manage the toll gate! Small cars need <strong>1 unit</strong> (1 pass).
+          Long buses need <strong>2 units</strong> and must pass <strong>twice</strong> via the Waiting Area.
+          Clear every vehicle in the fewest rounds possible!
+        </p>
+
+        <div class="home-primary-actions">
+          <button id="btn-play-game" class="btn btn-green btn-xl" type="button">
+            ▶ Play Game
+          </button>
+          <button id="btn-how-to-play" class="btn btn-amber btn-lg" type="button">
+            ? How to Play
+          </button>
+        </div>
+
+        <div class="level-select-section" aria-label="Level Selection">
+          <h2 class="section-heading">Choose Your Challenge</h2>
+          <div class="level-cards-grid">
+            <article class="level-card level-card--1" data-level="1">
+              <div class="level-card-top">
+                <span class="level-tag">LEVEL 1</span>
+                <span class="level-mode-badge">Free Selection</span>
+              </div>
+              <h3>Basic</h3>
+              <p>Select any vehicle in the queue or waiting area. Learn gate capacity (2 units) and double-pass buses.</p>
+              <ul class="level-specs">
+                <li>5 Vehicles (3 Small, 2 Long)</li>
+                <li>Unlimited Waiting Area</li>
+              </ul>
+              <button class="btn btn-blue btn-sm btn-start-level" data-level="1" type="button">
+                Play Level 1
+              </button>
+            </article>
+
+            <article class="level-card level-card--2" data-level="2">
+              <div class="level-card-top">
+                <span class="level-tag">LEVEL 2</span>
+                <span class="level-mode-badge">Optimal Target</span>
+              </div>
+              <h3>Strategy</h3>
+              <p>Same flexible selection, but your goal is to match the Greedy optimal round count for maximum efficiency!</p>
+              <ul class="level-specs">
+                <li>6 Vehicles (4 Small, 2 Long)</li>
+                <li>Target: 6 Optimal Rounds</li>
+              </ul>
+              <button class="btn btn-orange btn-sm btn-start-level" data-level="2" type="button">
+                Play Level 2
+              </button>
+            </article>
+
+            <article class="level-card level-card--3" data-level="3">
+              <div class="level-card-top">
+                <span class="level-tag">LEVEL 3</span>
+                <span class="level-mode-badge">Strict FIFO</span>
+              </div>
+              <h3>Advanced</h3>
+              <p>Strict FIFO queue! Only front vehicles can pass, small cars must be adjacent to pair, and waiting space is limited.</p>
+              <ul class="level-specs">
+                <li>8 Vehicles (5 Small, 3 Long)</li>
+                <li>Waiting Area Limit: 2 Slots</li>
+              </ul>
+              <button class="btn btn-purple btn-sm btn-start-level" data-level="3" type="button">
+                Play Level 3
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="game-screen" class="screen" aria-label="Gameplay Screen">
+      <div class="game-frame">
+        <!-- Top Bar -->
+        <header class="game-topbar">
+          <div class="topbar-left">
+            <button id="btn-home" class="btn btn-white btn-pill" type="button">
+              HOME SCREEN
+            </button>
+            <div class="level-switcher" role="group" aria-label="Switch Level">
+              <button class="btn-level-tab" data-level="1" type="button">Level 1</button>
+              <button class="btn-level-tab" data-level="2" type="button">Level 2</button>
+              <button class="btn-level-tab" data-level="3" type="button">Level 3</button>
+            </div>
+          </div>
+
+          <div class="topbar-center">
+            <div class="toll-master-banner">
+              <span class="banner-title">TOLL MASTER</span>
+              <span id="hud-level-name" class="banner-level-badge">LEVEL 1 • BASIC</span>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <button id="btn-sound" class="btn btn-white btn-icon" type="button" title="Toggle Sound" aria-label="Toggle Sound">
+              🔊
+            </button>
+            <button id="btn-help-ingame" class="btn btn-amber btn-pill" type="button">
+              ? Rules
+            </button>
+            <button id="btn-restart" class="btn btn-red btn-pill" type="button">
+              ↻ Restart
+            </button>
+          </div>
+        </header>
+
+        <!-- Status Metrics Strip -->
+        <div class="status-strip" aria-label="Game Status">
+          <div class="stat-chip">
+            <span class="stat-label">Remaining</span>
+            <span id="stat-remaining" class="stat-value">0</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">Completed</span>
+            <span id="stat-completed" class="stat-value">0</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">Current Round</span>
+            <span id="stat-round" class="stat-value">1</span>
+          </div>
+          <div class="stat-chip stat-chip--gold">
+            <span class="stat-label">Best Possible</span>
+            <span id="stat-optimal" class="stat-value">0</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">vs Optimal</span>
+            <span id="stat-diff" class="stat-value">+0</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">Efficiency</span>
+            <span id="stat-efficiency" class="stat-value">100%</span>
+          </div>
+          <div class="progress-wrap" aria-label="Game Progress">
+            <div class="progress-header">
+              <span>Progress</span>
+              <span id="stat-progress-text">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Workspace: Cartoon Toll Plaza + Control Panel -->
+        <main class="gameplay-main">
+          <!-- Left: Cartoon Toll Plaza Stage -->
+          <div class="plaza-stage" id="plaza-stage">
+            <!-- Sky & Hills -->
+            <div class="stage-sky">
+              <div class="cartoon-sun cartoon-sun--stage">
+                <div class="sun-rays"></div>
+                <div class="sun-face">
+                  <span class="sun-eye left"></span>
+                  <span class="sun-eye right"></span>
+                  <span class="sun-smile"></span>
+                </div>
+              </div>
+              <div class="cloud cloud-stage-1"></div>
+              <div class="cloud cloud-stage-2"></div>
+
+              <!-- Waiting Area Box (Floating over center sky/hills like reference) -->
+              <div class="waiting-area-panel" id="waiting-area-panel">
+                <div class="waiting-header">
+                  <span class="waiting-title">WAITING AREA</span>
+                  <span id="waiting-capacity-badge" class="waiting-cap-badge">Unlimited</span>
+                </div>
+                <p class="waiting-hint">Long vehicles stop here after Pass 1 (need 1 more pass)</p>
+                <div id="waiting-slots" class="waiting-slots" aria-label="Waiting Area Vehicles">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-hills">
+              <div class="hill hill-stage-1"></div>
+              <div class="hill hill-stage-2"></div>
+              <div class="hill hill-stage-3"></div>
+            </div>
+
+            <!-- Feedback / Error Banner -->
+            <div id="feedback-banner" class="feedback-banner hidden" role="alert" aria-live="polite"></div>
+
+            <!-- Road, Queue, Toll Booth & Exit -->
+            <div class="road-zone">
+              <div class="queue-header-bar">
+                <span class="queue-title-badge">QUEUE (FIFO)</span>
+                <span id="mode-rule-hint" class="mode-rule-hint">Click any vehicle to select (max 2 units)</span>
+              </div>
+
+              <div class="grass-border"></div>
+
+              <div class="asphalt-road">
+                <div class="road-center-line"></div>
+
+                <!-- Vehicle Queue Track (row-reverse: index 0 is FRONT near toll booth) -->
+                <div id="queue-track" class="queue-track" aria-label="Vehicle Queue">
+                  <!-- Vehicles injected here by JS -->
+                </div>
+
+                <!-- Active Passing Animation Layer -->
+                <div id="passing-layer" class="passing-layer" aria-hidden="true"></div>
+
+                <!-- Toll Booth & Barrier Gate -->
+                <div class="toll-booth-station" id="toll-booth-station">
+                  <div class="booth-structure">
+                    <div class="booth-roof"></div>
+                    <div class="booth-body">
+                      <div class="booth-window">
+                        <div class="operator-head">
+                          <span class="op-cap"></span>
+                          <span class="op-eye left"></span>
+                          <span class="op-eye right"></span>
+                          <span class="op-smile"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="gate-arm-post">
+                    <div id="toll-gate-arm" class="toll-gate-arm"></div>
+                  </div>
+                  <div class="toll-gate-label">TOLL GATE</div>
+                </div>
+
+                <!-- Exit Zone -->
+                <div class="exit-zone" id="exit-zone">
+                  <div class="exit-pill">EXIT &gt;&gt;</div>
+                  <div id="exit-counter-badge" class="exit-counter-badge">0 Exited</div>
+                </div>
+              </div>
+
+              <div class="grass-border"></div>
+            </div>
+
+            <!-- Exited / Completed Vehicles Tray -->
+            <div class="completed-tray">
+              <span class="completed-tray-label">Completed Vehicles:</span>
+              <div id="completed-list" class="completed-list">
+                <span class="completed-empty">None yet — clear vehicles through the gate!</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Toll Control Panel -->
+          <aside class="control-panel" aria-label="Toll Control Panel">
+            <div class="round-pill-header">
+              ROUND <span id="panel-round-num">1</span>
+            </div>
+
+            <div class="capacity-box">
+              <div class="capacity-title">
+                Gate = <strong>2 units</strong>
+                <span id="capacity-used-badge" class="cap-used-pill">0 / 2 used</span>
+              </div>
+              <div class="capacity-meter">
+                <div id="capacity-meter-fill" class="capacity-meter-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Selected Vehicles Slots -->
+            <div class="selected-section">
+              <div class="selected-slots">
+                <div id="slot-0" class="vehicle-slot empty" aria-label="Selected slot 1">
+                  <span class="slot-placeholder">Slot 1</span>
+                </div>
+                <div id="slot-1" class="vehicle-slot empty" aria-label="Selected slot 2">
+                  <span class="slot-placeholder">Slot 2</span>
+                </div>
+              </div>
+              <p id="selection-summary" class="selection-summary">Select 1 or 2 vehicles</p>
+              <button id="btn-clear-selection" class="btn-link-clear" type="button" hidden>
+                Clear selection
+              </button>
+            </div>
+
+            <!-- Undo Stack Display -->
+            <div class="undo-stack-box">
+              <div class="undo-stack-title">UNDO STACK</div>
+              <div id="undo-stack-list" class="undo-stack-list" aria-label="Undo Stack History">
+                <span class="stack-empty">Empty (0 moves)</span>
+              </div>
+            </div>
+
+            <!-- Primary Action Buttons -->
+            <div class="panel-actions">
+              <button id="btn-go" class="btn btn-go" type="button">
+                GO!
+              </button>
+              <button id="btn-undo" class="btn btn-undo" type="button" disabled>
+                ↩ UNDO
+              </button>
+            </div>
+
+            <div class="best-rounds-footer">
+              <span class="star-icon">⭐</span>
+              <span>Best: <strong id="panel-best-rounds">0 rounds</strong></span>
+            </div>
+          </aside>
+        </main>
+      </div>
+    </section>
+
+    <!-- ==================== WIN SCREEN ==================== -->
+    <section id="win-screen" class="screen" aria-label="Win Screen">
+      <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+      <div class="win-card">
+        <div class="win-trophy">🏆</div>
+        <h2 class="win-title">CONGRATULATIONS!</h2>
+        <p id="win-subtitle" class="win-subtitle">All vehicles cleared the toll plaza!</p>
+
+        <div id="win-stars" class="win-stars" aria-label="Star Rating">⭐⭐⭐</div>
+
+        <div class="win-stats-grid">
+          <div class="win-stat">
+            <span class="win-stat-label">Rounds Used</span>
+            <strong id="win-rounds-used" class="win-stat-val">0</strong>
+          </div>
+          <div class="win-stat">
+            <span class="win-stat-label">Best Possible</span>
+            <strong id="win-best-rounds" class="win-stat-val">0</strong>
+          </div>
+          <div class="win-stat">
+            <span class="win-stat-label">Difference</span>
+            <strong id="win-diff" class="win-stat-val">+0</strong>
+          </div>
+          <div class="win-stat">
+            <span class="win-stat-label">Efficiency</span>
+            <strong id="win-efficiency" class="win-stat-val">100%</strong>
+          </div>
+        </div>
+
+        <div class="win-score-banner">
+          <span class="win-score-label">FINAL SCORE</span>
+          <strong id="win-score" class="win-score-value">1000</strong>
+          <p id="win-score-breakdown" class="win-score-breakdown"></p>
+        </div>
+
+        <div class="win-actions">
+          <button id="btn-next-level" class="btn btn-green btn-lg" type="button">
+            Next Level ▶
+          </button>
+          <button id="btn-win-restart" class="btn btn-amber btn-lg" type="button">
+            ↻ Restart
+          </button>
+          <button id="btn-win-home" class="btn btn-white btn-lg" type="button">
+            🏠 Home
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW TO PLAY MODAL ==================== -->
+    <div id="help-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+      <div class="modal-card">
+        <button id="btn-close-help" class="modal-close" type="button" aria-label="Close How to Play">✕</button>
+        <h2 id="help-modal-title" class="modal-title">How to Play Toll Master</h2>
+
+        <div class="help-sections">
+          <div class="help-block">
+            <h3>🚗 Gate Capacity (2 Units / Round)</h3>
+            <ul>
+              <li><strong>Small Vehicle (1 unit):</strong> Needs <strong>1 pass</strong> and exits permanently.</li>
+              <li><strong>Long Vehicle (2 units):</strong> Needs <strong>2 passes</strong>. Pass 1 moves it to the <em>Waiting Area</em>; Pass 2 sends it out permanently.</li>
+            </ul>
+          </div>
+
+          <div class="help-block">
+            <h3>✅ Valid vs ❌ Invalid Combinations</h3>
+            <ul>
+              <li>✅ <strong>1 Small</strong> (1 unit)</li>
+              <li>✅ <strong>2 Small</strong> (2 units)</li>
+              <li>✅ <strong>1 Long</strong> — Pass 1 or Pass 2 (2 units)</li>
+              <li>❌ <strong>1 Small + 1 Long</strong> (3 units — Rejected!)</li>
+              <li>❌ <strong>2 Long</strong> (4 units — Rejected!)</li>
+            </ul>
+          </div>
+
+          <div class="help-block">
+            <h3>🎯 Difficulty Levels &amp; Data Structures</h3>
+            <ul>
+              <li><strong>Level 1 (Basic):</strong> Free selection of any queued or waiting vehicle.</li>
+              <li><strong>Level 2 (Strategy):</strong> Free selection — match the Greedy optimal round count!</li>
+              <li><strong>Level 3 (Advanced – Strict FIFO):</strong> Only the <strong>FRONT</strong> vehicle(s) in the Queue (or a vehicle in the Waiting Area) can be selected. Two Small vehicles can pair together <em>only if they are adjacent at the front</em>. Waiting Area is limited to <strong>2 slots</strong>.</li>
+              <li><strong>UNDO (Stack):</strong> Every round pushes the full game state onto a Stack so you can rewind cleanly!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="btn-help-got-it" class="btn btn-green btn-lg" type="button">Got It! Let's Play</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
