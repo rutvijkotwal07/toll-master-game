@@ -56,7 +56,7 @@ Vehicles arrive in a queue at a 2-unit capacity toll gate:
 
 1. **Clone or open the folder** in VS Code:
    ```bash
-   git clone https://github.com/<your-username>/toll-master-game.git
+   git clone https://github.com/rutvijkotwal07/toll-master-game.git
    cd toll-master-game
    ```
 2. **Option A – VS Code Live Server (Recommended):**
